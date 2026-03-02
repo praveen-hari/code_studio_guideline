@@ -1,0 +1,121 @@
+/* ─── Pillar Cards ─────────────────────────────────────────────── */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.pillar-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  background: var(--md-default-bg-color);
+  transition: box-shadow 0.2s ease;
+}
+
+.pillar-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.pillar-card h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--md-primary-fg-color);
+}
+
+/* ─── Lesson Hero Banner ────────────────────────────────────────── */
+.lesson-hero {
+  background: linear-gradient(135deg, #3f51b5 0%, #1a237e 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.lesson-hero h1 {
+  color: #fff;
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+.lesson-hero p {
+  margin-bottom: 0;
+  opacity: 0.9;
+  font-size: 1.05rem;
+}
+
+/* ─── Lesson Meta strip ─────────────────────────────────────────── */
+.lesson-meta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.lesson-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ─── Pipeline Diagram Box ──────────────────────────────────────── */
+.pipeline-box {
+  background: var(--md-code-bg-color);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+/* ─── Role table callout ────────────────────────────────────────── */
+.role-table th {
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+
+/* ─── Checklist styling ─────────────────────────────────────────── */
+.md-typeset .task-list-item {
+  list-style: none;
+}
+
+/* ─── Next lesson CTA ───────────────────────────────────────────── */
+.next-lesson {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.next-lesson a {
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.next-lesson a:first-child {
+  background: var(--md-code-bg-color);
+  color: var(--md-default-fg-color) !important;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.next-lesson a:first-child:hover {
+  background: var(--md-default-fg-color--lighter);
+  border-color: var(--md-default-fg-color--light);
+}
+
+.next-lesson a:last-child {
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color) !important;
+}
+
+.next-lesson a:last-child:hover {
+  opacity: 0.85;
+}

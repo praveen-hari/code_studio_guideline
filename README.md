@@ -336,9 +336,147 @@ Refer back to the specific lesson covering your topic:
 
 ---
 
+## 🚀 Publishing Online (From Gitea)
+
+This site is built with MkDocs and hosted in Gitea. Here are several options to publish it:
+
+### Option 1: Gitea Pages (Recommended for Gitea users)
+
+Gitea has built-in support for static site hosting. Follow these steps:
+
+1. **Build the site locally first:**
+```bash
+cd /Users/praveenkumarh/Development/code_studio_doc/code_studio_guideline
+source .venv/bin/activate
+mkdocs build
+```
+
+2. **Create a `gh-pages` branch for the built site:**
+```bash
+# Commit the site/ directory to a separate branch
+git checkout --orphan gh-pages
+git rm -rf .
+cp -r site/* .
+git add .
+git commit -m "Deploy: MkDocs site built"
+git push -u origin gh-pages
+```
+
+3. **Enable Pages in Gitea:**
+   - Go to: `https://gitea.syncfusion.com/Syncfusion-Code-Studio/code_studio_guideline/settings`
+   - Find **Pages** section
+   - Set source to `gh-pages` branch
+   - Save
+
+4. **Your site will be available at:**
+   ```
+   https://Syncfusion-Code-Studio.gitea.syncfusion.com/code_studio_guideline/
+   ```
+
+### Option 2: Netlify (Easy deployment, free tier)
+
+1. **Push code to Gitea (already done ✅)**
+
+2. **Connect to Netlify:**
+   - Go to https://netlify.com → Sign up/Login
+   - Click "Add new site" → "Import an existing project"
+   - Select Gitea as provider
+   - Authorize and select `code_studio_guideline` repository
+
+3. **Configure build settings:**
+   - Build command: `mkdocs build`
+   - Publish directory: `site`
+   - Click "Deploy site"
+
+4. **Your site will be live at:**
+   ```
+   https://[auto-generated-name].netlify.app
+   ```
+
+### Option 3: Vercel (Fast, free tier)
+
+1. **Add `vercel.json` configuration:**
+```json
+{
+  "buildCommand": "pip install -r requirements.txt && mkdocs build",
+  "outputDirectory": "site",
+  "env": {
+    "PYTHON_VERSION": "3.11"
+  }
+}
+```
+
+2. **Push to Gitea**
+
+3. **Deploy on Vercel:**
+   - Go to https://vercel.com → Import project
+   - Connect Gitea
+   - Select repository
+   - Click "Deploy"
+
+### Option 4: Docker + Cloud Run / AWS / Heroku
+
+**Create Dockerfile:**
+```dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+RUN mkdocs build
+
+# Serve with Python
+CMD ["python", "-m", "http.server", "8080", "--directory", "site"]
+```
+
+**Deploy to Google Cloud Run:**
+```bash
+docker build -t code-studio-guideline .
+gcloud run deploy code-studio-guideline --image gcr.io/[project]/code-studio-guideline
+```
+
+### Option 5: GitHub Pages (if you mirror to GitHub)
+
+1. **Mirror repository to GitHub:**
+```bash
+git push --mirror https://github.com/syncfusion/code_studio_guideline.git
+```
+
+2. **Enable GitHub Pages:**
+   - Settings → Pages → Source: `gh-pages` branch
+
+---
+
+## Quick Start: Publish in 5 Minutes
+
+**Using Gitea Pages (simplest):**
+
+```bash
+# 1. Build the site
+cd code_studio_guideline
+mkdocs build
+
+# 2. Create gh-pages branch
+git checkout --orphan gh-pages
+git rm -rf .
+cp -r ../site/* .
+git add .
+git commit -m "Deploy: MkDocs built site"
+git push -u origin gh-pages
+
+# 3. Enable in Gitea settings (Settings → Pages → Source: gh-pages)
+```
+
+**Result:** Site live at `https://Syncfusion-Code-Studio.gitea.syncfusion.com/code_studio_guideline/`
+
+---
+
 **Status: ✅ All 11 lessons complete and building successfully.**
 
-**Last updated:** March 2, 2025
+**Last updated:** March 2, 2026
 **Total content:** ~12,000+ lines
 **Build time:** 0.58 seconds
+**Repository:** https://gitea.syncfusion.com/Syncfusion-Code-Studio/code_studio_guideline.git
 **Next steps:** Start with Lesson 0 or your specific area of interest

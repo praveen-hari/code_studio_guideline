@@ -1,0 +1,98 @@
+site_name: "Autonomous AI-Driven Development with Code Studio"
+site_description: "A complete guide to making your product fully ready for end-to-end AI-driven development — from PRD to merge — using Syncfusion Code Studio."
+site_author: "Syncfusion"
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/syncfusion
+  generator: false
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+plugins:
+  - search
+  - awesome-pages
+
+nav:
+  - Home: index.md
+  - Lessons:
+    - "Lesson 0 — Overview & Vision": lessons/lesson-00-overview.md
+    - "Lesson 1 — AI-Ready Requirements": lessons/lesson-01-ai-ready-requirements.md
+    - "Lesson 2 — Repo Structure for AI": lessons/lesson-02-repo-structure.md
+    - "Lesson 3 — Custom Instructions": lessons/lesson-03-custom-instructions.md
+    - "Lesson 4 — Agent Ecosystem": lessons/lesson-04-agent-ecosystem.md
+    - "Lesson 5 — MCP Integrations": lessons/lesson-05-mcp-integrations.md
+    - "Lesson 6 — AI-Readable Docs": lessons/lesson-06-ai-readable-docs.md
+    - "Lesson 7 — Test Automation": lessons/lesson-07-test-automation.md
+    - "Lesson 8 — Governance & Approvals": lessons/lesson-08-governance.md
+    - "Lesson 9 — Zero Regression Strategy": lessons/lesson-09-zero-regression.md
+    - "Lesson 10 — Full Pipeline": lessons/lesson-10-full-pipeline.md
+    - "Lesson 11 — Maturity Roadmap": lessons/lesson-11-maturity-roadmap.md
+  - Reference:
+    - "All Lessons at a Glance": reference/all-lessons.md
